@@ -1,0 +1,41 @@
+@model BookDetailViewModel
+@{
+    ViewData["Title"] = "Chi tiết hồ sơ sách - " + Model.Title;
+}
+
+<div class="my-4 border-bottom pb-2">
+    <h2 class="text-primary font-weight-bold">Thông tin kỹ thuật chi tiết ấn phẩm</h2>
+    <p class="text-muted">Mã định danh hệ thống dữ liệu: <span class="badge bg-dark">ID #@Model.Id</span></p>
+</div>
+
+<div class="row">
+    <div class="col-lg-8 mb-4">
+        <div class="card shadow-sm border-0 bg-white rounded p-3">
+            <table class="table table-striped table-bordered mb-0 align-middle">
+                <tbody>
+                    <tr><th style="width: 30%" class="bg-light">Mã chuẩn quốc tế (ISBN)</th><td class="font-monospace fw-bold">@Model.Isbn</td></tr>
+                    <tr><th class="bg-light">Tựa đề tác phẩm</th><td class="text-primary font-weight-bold fs-5">@Model.Title</td></tr>
+                    <tr><th class="bg-light">Tác giả biên soạn</th><td>@Model.Author</td></tr>
+                    <tr><th class="bg-light">Phân mục chuyên ngành</th><td>@Model.Category</td></tr>
+                    <tr><th class="bg-light">Đơn giá bán niêm yết</th><td class="text-success font-weight-bold fs-5">@Model.FormattedPrice</td></tr>
+                    <tr><th class="bg-light">Số lượng hiện diện kho</th><td><strong>@Model.StockQuantity</strong> cuốn</td></tr>
+                    <tr><th class="bg-light">Ngưỡng sàn an toàn</th><td>@Model.MinRequiredStock cuốn</td></tr>
+                    <tr><th class="bg-light">Tổng giá trị lưu kho</th><td class="text-secondary font-weight-bold">@Model.FormattedTotalValue</td></tr>
+                    <tr><th class="bg-light">Mốc đồng bộ dữ liệu</th><td class="text-muted">@Model.FormattedDate</td></tr>
+                </tbody>
+            </table>
+            <div class="mt-4">
+                <a href="/Books" class="btn btn-secondary px-4 shadow-sm">Quay lại danh mục</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4 mb-4">
+        <div class="card border-warning shadow-sm bg-white rounded mb-3">
+            <div class="card-header bg-warning text-dark font-weight-bold py-3">Khuyến nghị vận hành & Chuỗi cung ứng</div>
+            <div class="card-body">
+                <p class="card-text lh-base text-dark">@Model.RestockSuggestion</p>
+            </div>
+        </div>
+    </div>
+</div>

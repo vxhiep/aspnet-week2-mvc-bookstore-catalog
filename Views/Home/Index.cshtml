@@ -1,0 +1,75 @@
+@{
+    ViewData["Title"] = "Trang Chủ - Hệ Thống";
+}
+
+<div class="jumbotron text-center bg-light p-5 rounded border my-4 shadow-sm">
+    <h1 class="display-4 text-primary font-weight-bold">ASP.NET Core MVC Lab02</h1>
+    <p class="lead text-dark mt-3">Bài Lab này hướng dẫn xây dựng một website MVC cơ bản để hiển thị danh mục sản phẩm và tình trạng tồn kho.</p>
+    
+    <div class="alert alert-info text-start d-flex align-items-center my-4 mx-auto shadow-xs" style="max-width: 900px; border-left: 5px solid #0dcaf0;">
+        <div class="me-3 display-6 text-info"><i class="bi bi-info-circle-fill"></i></div>
+        <div>
+            <strong class="text-dark" style="font-size: 16px;">Mục tiêu chính của Lab02</strong><br/>
+            <span class="text-muted" style="font-size: 14px;">Hiểu và sử dụng Controller, ViewModel và Razor Syntax để hiển thị dữ liệu trong ASP.NET Core MVC.</span>
+        </div>
+    </div>
+
+    <div class="text-start mx-auto my-5" style="max-width: 900px;">
+        <h3 class="font-weight-bold text-dark text-center mb-4">Luồng xử lý chính trong MVC</h3>
+        
+        <div class="position-relative ps-4 border-start border-2 border-primary ms-3">
+            <div class="mb-4 position-relative">
+                <span class="position-absolute bg-primary text-white rounded-circle d-flex align-items-center justify-content-center font-weight-bold shadow-xs" 
+                      style="width: 28px; height: 28px; left: -39px; top: 0px; font-size: 14px;">1</span>
+                <div class="card border-0 bg-white p-2 shadow-xs rounded-3">
+                    <span class="text-dark">User gửi request đến URL.</span>
+                </div>
+            </div>
+
+            <div class="mb-4 position-relative">
+                <span class="position-absolute bg-primary text-white rounded-circle d-flex align-items-center justify-content-center font-weight-bold shadow-xs" 
+                      style="width: 28px; height: 28px; left: -39px; top: 0px; font-size: 14px;">2</span>
+                <div class="card border-0 bg-white p-2 shadow-xs rounded-3">
+                    <span class="text-dark">Controller Action nhận request.</span>
+                </div>
+            </div>
+
+            <div class="mb-4 position-relative">
+                <span class="position-absolute bg-primary text-white rounded-circle d-flex align-items-center justify-content-center font-weight-bold shadow-xs" 
+                      style="width: 28px; height: 28px; left: -39px; top: 0px; font-size: 14px;">3</span>
+                <div class="card border-0 bg-white p-2 shadow-xs rounded-3">
+                    <span class="text-dark">Controller gọi Service để lấy dữ liệu.</span>
+                </div>
+            </div>
+
+            <div class="mb-4 position-relative">
+                <span class="position-absolute bg-primary text-white rounded-circle d-flex align-items-center justify-content-center font-weight-bold shadow-xs" 
+                      style="width: 28px; height: 28px; left: -39px; top: 0px; font-size: 14px;">4</span>
+                <div class="card border-0 bg-white p-2 shadow-xs rounded-3">
+                    <span class="text-dark">Controller chuyển dữ liệu sang ViewModel.</span>
+                </div>
+            </div>
+
+            <div class="mb-2 position-relative">
+                <span class="position-absolute bg-primary text-white rounded-circle d-flex align-items-center justify-content-center font-weight-bold shadow-xs" 
+                      style="width: 28px; height: 28px; left: -39px; top: 0px; font-size: 14px;">5</span>
+                <div class="card border-0 bg-white p-2 shadow-xs rounded-3">
+                    <span class="text-dark">View dùng Razor để render HTML và trả về cho trình duyệt.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-5 mb-4">
+        <a href="/Books" class="btn btn-primary btn-lg px-4 shadow-sm">
+            <i class="bi bi-box-seam-fill"></i> Đi đến Product Catalog
+        </a>
+    </div>
+
+    <hr class="my-4" style="max-width: 900px; margin: 0 auto;">
+    
+    <div class="my-4 mx-auto" style="max-width: 800px;">
+        <h5 class="text-secondary font-weight-bold">Mini Bookstore Catalog</h5>
+        <p class="text-muted" style="font-size: 14px;">Hệ thống quản lý nội bộ chuyên dụng phục vụ việc theo dõi danh mục, kiểm kê số lượng và hoạch định giá trị tài sản lưu kho của các ấn phẩm sách kỹ thuật hàng đầu.</p>
+    </div>
+</div>
