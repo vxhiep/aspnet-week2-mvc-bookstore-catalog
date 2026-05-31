@@ -1,0 +1,71 @@
+@model BookStoreWeek2.Mvc.ViewModels.BookSearchViewModel
+@{
+    ViewData["Title"] = "Tìm kiếm sách";
+}
+
+<div class="page-header">
+    <div>
+        <h2 class="page-title text-primary font-weight-bold">Search Products</h2>
+        <p class="page-description">
+            Form GET dùng Query String để tìm kiếm sách theo từ khóa và giá tối thiểu.
+        </p>
+    </div>
+    <a class="btn btn-light" asp-controller="Books" asp-action="Index">Quay lại danh mục</a>
+</div>
+
+<div class="form-layout">
+    <form class="form-box" asp-controller="Books" asp-action="Search" method="get">
+        <div class="form-group">
+            <label asp-for="Keyword">Từ khóa tìm kiếm</label>
+            <input asp-for="Keyword" class="form-control" placeholder="Ví dụ: Clean Code, Technology, Martin..." />
+        </div>
+        <div class="form-group">
+            <label asp-for="MinPrice">Giá tối thiểu (VND)</label>
+            <input asp-for="MinPrice" class="form-control" placeholder="Ví dụ: 300000" />
+        </div>
+        <button class="btn w-100 mb-2" type="submit">Tìm kiếm</button>
+        <a class="btn btn-secondary w-100 text-center" asp-controller="Books" asp-action="Search">Reset bộ lọc</a>
+    </form>
+
+    <div>
+        <h3 class="font-weight-bold text-dark border-bottom pb-2">Kết quả tra cứu</h3>
+        <p class="text-muted">Keyword: <strong class="text-dark">@Model.Keyword</strong> | Min Price: <strong class="text-dark">@Model.MinPrice</strong></p>
+
+        @if (Model.Books.Count == 0)
+        {
+            <p class="alert alert-warning">Không tìm thấy ấn phẩm sách nào phù hợp.</p>
+        }
+        else
+        {
+            <div class="table-responsive rounded shadow-sm">
+                <table class="table table-hover table-striped align-middle mb-0 bg-white">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ISBN</th>
+                            <th>Tên tựa sách</th>
+                            <th>Thể loại</th>
+                            <th>Đơn giá</th>
+                            <th>Tồn kho</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Books)
+                        {
+                            <tr>
+                                <td class="font-monospace fw-bold text-secondary">@item.Isbn</td>
+                                <td class="fw-bold text-dark">@item.Title</td>
+                                <td>@item.Category</td>
+                                <td class="text-success fw-bold">@item.FormattedPrice</td>
+                                <td class="text-center">@item.StockQuantity</td>
+                                <td>
+                                    <a class="btn btn-sm btn-primary px-2" asp-controller="Books" asp-action="Detail" asp-route-id="@item.Id">Xem</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

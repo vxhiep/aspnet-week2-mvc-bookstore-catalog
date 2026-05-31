@@ -1,0 +1,71 @@
+@model BookStoreWeek2.Mvc.ViewModels.BookCreateViewModel
+@{
+    ViewData["Title"] = "Thêm sách mới";
+}
+
+<div class="page-header">
+    <div>
+        <h2 class="page-title text-primary font-weight-bold">Create Product</h2>
+        <p class="page-description">
+            Form POST dùng asp-for để bind dữ liệu trực tiếp vào hệ thống BookCreateViewModel.
+        </p>
+    </div>
+    <a class="btn btn-light" asp-controller="Books" asp-action="Index">Quay lại danh mục</a>
+</div>
+
+<div class="form-layout">
+    <form class="form-box" asp-controller="Books" asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <div class="form-group">
+            <label asp-for="Title">Tên tựa sách</label>
+            <input asp-for="Title" class="form-control" placeholder="Ví dụ: Refactoring" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Category">Phân mục thể loại</label>
+            <input asp-for="Category" class="form-control" placeholder="Ví dụ: Technology, Programming" />
+            <span asp-validation-for="Category" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Author">Tác giả biên soạn</label>
+            <input asp-for="Author" class="form-control" placeholder="Ví dụ: Martin Fowler" />
+            <span asp-validation-for="Author" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Price">Đơn giá bán niêm yết (VND)</label>
+            <input asp-for="Price" class="form-control" placeholder="Ví dụ: 550000" />
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="StockQuantity">Số lượng nhập kho tồn</label>
+            <input asp-for="StockQuantity" class="form-control" />
+            <span asp-validation-for="StockQuantity" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="MinRequiredStock">Ngưỡng sàn an toàn</label>
+            <input asp-for="MinRequiredStock" class="form-control" />
+            <span asp-validation-for="MinRequiredStock" class="text-danger"></span>
+        </div>
+
+        <button class="btn w-100 mb-2" type="submit">Lưu thông tin ấn phẩm</button>
+        <a class="btn btn-secondary w-100 text-center" asp-controller="Books" asp-action="Index">Hủy thao tác</a>
+    </form>
+
+    <div class="info-box">
+        <h4 class="font-weight-bold text-primary">Model Binding từ Form POST</h4>
+        <p class="text-muted" style="font-size: 14px;">Khi bấm Save, ASP.NET Core tự động đọc cấu trúc biểu mẫu dựa trên thuộc tính <strong>asp-for</strong> để map giá trị vào đối tượng xử lý phía Server.</p>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

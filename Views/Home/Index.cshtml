@@ -3,14 +3,14 @@
 }
 
 <div class="jumbotron text-center bg-light p-5 rounded border my-4 shadow-sm">
-    <h1 class="display-4 text-primary font-weight-bold">ASP.NET Core MVC Lab02</h1>
-    <p class="lead text-dark mt-3">Bài Lab này hướng dẫn xây dựng một website MVC cơ bản để hiển thị danh mục sản phẩm và tình trạng tồn kho.</p>
+    <h1 class="display-4 text-primary font-weight-bold">ASP.NET Core MVC Lab03</h1>
+    <p class="lead text-dark mt-3">Bài Lab này hướng dẫn nâng cấp giao diện, sử dụng Layout, Partial View, Tag Helpers và cơ chế Model Binding để hoàn thiện ứng dụng.</p>
     
     <div class="alert alert-info text-start d-flex align-items-center my-4 mx-auto shadow-xs" style="max-width: 900px; border-left: 5px solid #0dcaf0;">
         <div class="me-3 display-6 text-info"><i class="bi bi-info-circle-fill"></i></div>
         <div>
-            <strong class="text-dark" style="font-size: 16px;">Mục tiêu chính của Lab02</strong><br/>
-            <span class="text-muted" style="font-size: 14px;">Hiểu và sử dụng Controller, ViewModel và Razor Syntax để hiển thị dữ liệu trong ASP.NET Core MVC.</span>
+            <strong class="text-dark" style="font-size: 16px;">Mục tiêu chính của Lab03</strong><br/>
+            <span class="text-muted" style="font-size: 14px;">Hiểu vai trò của Layout chung, phân tách các thành phần nhỏ thành Partial View, áp dụng Tag Helpers và xử lý dữ liệu Form bằng GET/POST.</span>
         </div>
     </div>
 
@@ -22,7 +22,7 @@
                 <span class="position-absolute bg-primary text-white rounded-circle d-flex align-items-center justify-content-center font-weight-bold shadow-xs" 
                       style="width: 28px; height: 28px; left: -39px; top: 0px; font-size: 14px;">1</span>
                 <div class="card border-0 bg-white p-2 shadow-xs rounded-3">
-                    <span class="text-dark">User gửi request đến URL.</span>
+                    <span class="text-dark">User gửi request đến URL (ví dụ: tìm kiếm bằng GET hoặc thêm mới bằng POST).</span>
                 </div>
             </div>
 
@@ -30,7 +30,7 @@
                 <span class="position-absolute bg-primary text-white rounded-circle d-flex align-items-center justify-content-center font-weight-bold shadow-xs" 
                       style="width: 28px; height: 28px; left: -39px; top: 0px; font-size: 14px;">2</span>
                 <div class="card border-0 bg-white p-2 shadow-xs rounded-3">
-                    <span class="text-dark">Controller Action nhận request.</span>
+                    <span class="text-dark">Controller Action nhận request và tự động kích hoạt cơ chế Model Binding để nhận dữ liệu từ Query String hoặc Form.</span>
                 </div>
             </div>
 
@@ -38,7 +38,7 @@
                 <span class="position-absolute bg-primary text-white rounded-circle d-flex align-items-center justify-content-center font-weight-bold shadow-xs" 
                       style="width: 28px; height: 28px; left: -39px; top: 0px; font-size: 14px;">3</span>
                 <div class="card border-0 bg-white p-2 shadow-xs rounded-3">
-                    <span class="text-dark">Controller gọi Service để lấy dữ liệu.</span>
+                    <span class="text-dark">Controller kiểm tra ModelState.IsValid và gọi Service để xử lý nghiệp vụ (tìm kiếm hoặc lưu trữ).</span>
                 </div>
             </div>
 
@@ -46,7 +46,7 @@
                 <span class="position-absolute bg-primary text-white rounded-circle d-flex align-items-center justify-content-center font-weight-bold shadow-xs" 
                       style="width: 28px; height: 28px; left: -39px; top: 0px; font-size: 14px;">4</span>
                 <div class="card border-0 bg-white p-2 shadow-xs rounded-3">
-                    <span class="text-dark">Controller chuyển dữ liệu sang ViewModel.</span>
+                    <span class="text-dark">Xử lý thành công, thực hiện điều hướng dữ liệu hoặc truyền đối tượng sang ViewModel phù hợp.</span>
                 </div>
             </div>
 
@@ -54,7 +54,7 @@
                 <span class="position-absolute bg-primary text-white rounded-circle d-flex align-items-center justify-content-center font-weight-bold shadow-xs" 
                       style="width: 28px; height: 28px; left: -39px; top: 0px; font-size: 14px;">5</span>
                 <div class="card border-0 bg-white p-2 shadow-xs rounded-3">
-                    <span class="text-dark">View dùng Razor để render HTML và trả về cho trình duyệt.</span>
+                    <span class="text-dark">View sử dụng cú pháp Razor kết hợp Partial View để render mã HTML hoàn chỉnh trả lại cho trình duyệt.</span>
                 </div>
             </div>
         </div>
@@ -62,7 +62,7 @@
 
     <div class="text-center mt-5 mb-4">
         <a href="/Books" class="btn btn-primary btn-lg px-4 shadow-sm">
-            <i class="bi bi-box-seam-fill"></i> Đi đến Product Catalog
+            <i class="bi bi-box-seam-fill"></i> Đi đến Book Catalog
         </a>
     </div>
 

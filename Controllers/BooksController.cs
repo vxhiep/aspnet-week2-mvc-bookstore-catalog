@@ -1,6 +1,7 @@
+using Microsoft.AspNetCore.Mvc;
 using BookStoreWeek2.Mvc.Services;
 using BookStoreWeek2.Mvc.ViewModels;
-using Microsoft.AspNetCore.Mvc;
+using BookStoreWeek2.Mvc.Models; // <-- THÊM DÒNG NÀY
 
 namespace BookStoreWeek2.Mvc.Controllers;
 
@@ -8,16 +9,15 @@ public class BooksController : Controller
 {
     private readonly BookService _bookService;
 
-    // Kỹ thuật Constructor Injection nạp dịch vụ đã đăng ký trong IoC Container
     public BooksController(BookService bookService)
     {
         _bookService = bookService;
     }
 
-    // 1. GET: /Books
-    public IActionResult Index()
+    // Hàm chuyển đổi nội bộ giúp tái sử dụng từ Lab02
+    private BookListItemViewModel ToListItemViewModel(Book b)
     {
-        var booksViewModel = _bookService.GetAllBooks().Select(b => new BookListItemViewModel
+        return new BookListItemViewModel
         {
             Id = b.Id,
             Isbn = b.Isbn,
@@ -26,7 +26,15 @@ public class BooksController : Controller
             Price = b.Price,
             StockQuantity = b.StockQuantity,
             MinRequiredStock = b.MinRequiredStock
-        }).ToList();
+        };
+    }
+
+    // 1. GET: /Books (Đã sửa đổi để dùng giao diện Grid Card và hỗ trợ hiển thị TempData thông báo)
+    public IActionResult Index()
+    {
+        var booksViewModel = _bookService.GetAllBooks()
+            .Select(ToListItemViewModel)
+            .ToList();
 
         return View(booksViewModel);
     }
@@ -63,29 +71,51 @@ public class BooksController : Controller
         return View(statsViewModel);
     }
 
-    // 4. GET: /Books/WelcomeText -> Trả về ContentResult
-    public IActionResult WelcomeText()
+    // --- CÁC ACTION THÊM MỚI CHO LAB03 ---
+
+    // 8. GET: /Books/Search?keyword=...&minPrice=...
+    [HttpGet]
+    public IActionResult Search(string? keyword, decimal? minPrice)
     {
-    // Thêm định dạng charset=utf-8 để ép trình duyệt hiển thị đúng tiếng Việt
-        return Content("Hệ thống quản lý Mini Bookstore Catalog MVC v1.0 hân hoan chào mừng nhân viên điều phối kho!", "text/plain; charset=utf-8");
+        var books = _bookService.Search(keyword, minPrice)
+            .Select(ToListItemViewModel)
+            .ToList();
+
+        var viewModel = new BookSearchViewModel
+        {
+            Keyword = keyword ?? "",
+            MinPrice = minPrice,
+            Books = books
+        };
+
+        return View(viewModel);
     }
 
-    // 5. GET: /Books/BookJson -> Trả về JsonResult
-    public IActionResult BookJson()
+    // 9. GET: /Books/Create
+    [HttpGet]
+    public IActionResult Create()
     {
-        var simplifiedData = _bookService.GetAllBooks().Select(b => new { b.Isbn, b.Title, b.Price });
-        return Json(simplifiedData);
+        var viewModel = new BookCreateViewModel
+        {
+            StockQuantity = 1,
+            MinRequiredStock = 1
+        };
+
+        return View(viewModel);
     }
 
-    // 6. GET: /Books/GoToCatalog -> Chuyển hướng luồng xử lý
-    public IActionResult GoToCatalog()
+    // 10. POST: /Books/Create
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Create(BookCreateViewModel model)
     {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        _bookService.Create(model);
+        TempData["SuccessMessage"] = "Đã thêm ấn phẩm sách mới vào hệ thống thành công.";
         return RedirectToAction(nameof(Index));
-    }
-
-    // 7. GET: /Books/Force404 -> Ép trả về NotFound chủ động để kiểm thử
-    public IActionResult Force404()
-    {
-        return NotFound("Yêu cầu kiểm thử: Trả về mã trạng thái lỗi HTTP 404 từ hệ thống.");
     }
 }

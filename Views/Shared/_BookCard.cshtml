@@ -1,0 +1,21 @@
+@model BookStoreWeek2.Mvc.ViewModels.BookListItemViewModel
+
+<div class="book-card">
+    <h3>@Model.Title</h3>
+    <p class="book-meta">ISBN: @Model.Isbn</p>
+    <p class="book-meta">Thể loại: @Model.Category</p>
+    <p class="book-price">@Model.FormattedPrice</p>
+    <p>Số lượng tồn: <strong>@Model.StockQuantity</strong> cuốn</p>
+
+    <div class="my-2">
+        <span class="@Model.BadgeClass p-2 rounded d-inline-block" style="font-size: 13px;">
+            @Model.StockStatus
+        </span>
+    </div>
+
+    <div class="card-actions border-top pt-2 mt-3">
+        <a class="btn btn-light btn-sm" asp-controller="Books" asp-action="Detail" asp-route-id="@Model.Id">
+            Xem chi tiết
+        </a>
+    </div>
+</div>
