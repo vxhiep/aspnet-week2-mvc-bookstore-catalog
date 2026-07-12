@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\HP\\Downloads\\Lab1_ASP\\BookStoreWeek2.Mvc\\BookStoreWeek2.Mvc.csproj": {}
+    "C:\\Users\\HP\\Downloads\\Lab1_ASP\\2\\BookStoreWeek2.Mvc\\BookStoreWeek2.Mvc.csproj": {}
   },
   "projects": {
-    "C:\\Users\\HP\\Downloads\\Lab1_ASP\\BookStoreWeek2.Mvc\\BookStoreWeek2.Mvc.csproj": {
+    "C:\\Users\\HP\\Downloads\\Lab1_ASP\\2\\BookStoreWeek2.Mvc\\BookStoreWeek2.Mvc.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\HP\\Downloads\\Lab1_ASP\\BookStoreWeek2.Mvc\\BookStoreWeek2.Mvc.csproj",
+        "projectUniqueName": "C:\\Users\\HP\\Downloads\\Lab1_ASP\\2\\BookStoreWeek2.Mvc\\BookStoreWeek2.Mvc.csproj",
         "projectName": "BookStoreWeek2.Mvc",
-        "projectPath": "C:\\Users\\HP\\Downloads\\Lab1_ASP\\BookStoreWeek2.Mvc\\BookStoreWeek2.Mvc.csproj",
+        "projectPath": "C:\\Users\\HP\\Downloads\\Lab1_ASP\\2\\BookStoreWeek2.Mvc\\BookStoreWeek2.Mvc.csproj",
         "packagesPath": "C:\\Users\\HP\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\HP\\Downloads\\Lab1_ASP\\BookStoreWeek2.Mvc\\obj\\",
+        "outputPath": "C:\\Users\\HP\\Downloads\\Lab1_ASP\\2\\BookStoreWeek2.Mvc\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\HP\\AppData\\Roaming\\NuGet\\NuGet.Config",
